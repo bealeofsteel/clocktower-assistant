@@ -202,6 +202,8 @@ export const regenerateNightInstructions = (
   return newNightInstructions;
 };
 
+//TODO: Refactor this using the official JSON files? https://github.com/ThePandemoniumInstitute/botc-release/tree/main/resources/data
+
 export const FULL_FIRST_NIGHT_ORDER: (
   | string
   | SpecialInstructionKey

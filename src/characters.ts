@@ -1566,25 +1566,10 @@ export class Balloonist extends Character {
   // But feel free to mix it up every so often to keep your players on their toes,
   // and give the Demon Outsider bluffs to match."
   // Source: https://x.com/steve_medway/status/1804010894768378053
-  onPicked(
-    playerSetup: PlayerSetup,
-    availableChars: CharacterSet,
-    allChars: Character[],
-  ): void {
-    if (Math.random() < 0.75) {
+  onPicked(playerSetup: PlayerSetup): void {
+    if (Math.random() < 0.75 && playerSetup.townsfolkToPick > 1) {
       playerSetup.outsidersToPick += 1;
       playerSetup.townsfolkToPick -= 1;
-
-      // Remove a townsfolk if this is the last townsfolk pick
-      if (playerSetup.townsfolkToPick <= 0) {
-        const eligibleChars = allChars.filter(
-          (char) => char.type === CharacterType.Townsfolk && char.id != this.id,
-        );
-        const pickedChar = shuffleArray(eligibleChars)[0] as Character;
-        pickedChar.inPlay = false;
-        availableChars.townsfolk.push(pickedChar);
-        allChars = allChars.filter((char) => char.id !== pickedChar.id);
-      }
     }
   }
 }

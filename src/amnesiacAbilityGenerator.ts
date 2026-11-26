@@ -3,11 +3,12 @@ export const generateAmnesiacAbilities = (): string[] => {
 
   const stepOne = [
     "select a player. You learn if they're ",
-    "select a player. You learn if at least one of their neighbors is ",
+    "select a player. You learn if either of their neighbors is ",
     "select a player. You learn how many of their neighbors are ",
-    "you learn if at least one of your living neighbors is ",
+    "select a player. You learn the number of steps from them to the closest player who's ",
+    "you learn if either of your living neighbors is ",
     "you learn how many of your living neighbors are ",
-    "select two players. You learn if at least one of them is ",
+    "select two players. You learn if either of them is ",
     "select two players. You learn how many of them are ",
   ];
 
